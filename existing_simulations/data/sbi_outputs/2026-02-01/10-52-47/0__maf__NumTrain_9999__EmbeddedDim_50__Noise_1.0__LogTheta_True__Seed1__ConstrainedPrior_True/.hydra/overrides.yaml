@@ -1,0 +1,6 @@
+- net.density_estimator=maf
+- net.embedded_dims=50
+- simulator.theta_log=True
+- all_seeds=1
+- net.constrain_prior=True
+- net.num_train=9999

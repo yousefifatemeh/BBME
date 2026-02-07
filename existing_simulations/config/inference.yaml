@@ -1,0 +1,11 @@
+data_path: null 
+neural_net_path: null
+seed: 0
+theta_log: True
+
+hydra:
+  run:
+    dir: ../existing_simulations/data/inference_outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  sweep:
+    dir: ../existing_simulations/data/inference_outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}__multirun
+    subdir: ${hydra.job.num}__${simulator.name}

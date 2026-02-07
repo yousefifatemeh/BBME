@@ -1,0 +1,22 @@
+simulator:
+  noise_multiplier: 1.0
+  theta_log: True
+  abc_noise: 0.0
+
+net:
+  num_train: 9990
+  density_estimator: "mdn"
+  embedded_dims: 15
+  constrain_prior: True
+
+simulation_noise_seed: 0
+shuffle_data_seed: 0
+training_seed: 0
+all_seeds: null
+
+hydra:
+  run:
+    dir: ../existing_simulations/data/sbi_outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}__noise_${simulator.noise_multiplier}__log_${simulator.theta_log}__${net.density_estimator}
+  sweep:
+    dir: ../existing_simulations/data/sbi_outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    subdir: ${hydra.job.num}__${net.density_estimator}__NumTrain_${net.num_train}__EmbeddedDim_${net.embedded_dims}__Noise_${simulator.noise_multiplier}__LogTheta_${simulator.theta_log}__Seed${all_seeds}__ConstrainedPrior_${net.constrain_prior}

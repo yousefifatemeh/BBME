@@ -1,0 +1,13 @@
+simulator:
+  noise_multiplier: 1.0
+  theta_log: true
+  abc_noise: 0.0
+net:
+  num_train: 9999
+  density_estimator: maf
+  embedded_dims: 50
+  constrain_prior: true
+simulation_noise_seed: 0
+shuffle_data_seed: 0
+training_seed: 0
+all_seeds: 1
